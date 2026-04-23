@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>harness-PMC Wiki</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/css/xterm.min.css">
+</head>
+<body>
+  <header id="header">
+    <span class="logo">harness-PMC <span class="logo-sub">wiki</span></span>
+    <nav class="tab-bar">
+      <button class="tab active" data-tab="viewer">Viewer</button>
+      <button class="tab" data-tab="graph">Links</button>
+      <button class="tab" data-tab="lint">Lint</button>
+      <button class="tab" data-tab="log">Log</button>
+    </nav>
+    <span class="status" id="status">connecting…</span>
+  </header>
+
+  <main id="main">
+    <!-- LEFT PANEL -->
+    <section id="left-panel">
+
+      <!-- History sidebar -->
+      <div id="history-pane">
+        <div class="pane-title">Wiki Index</div>
+        <div id="sidebar-breadcrumb" class="sidebar-breadcrumb hidden">
+          <span id="bc-paper" class="bc-item"></span>
+          <span class="bc-sep">›</span>
+          <span id="bc-child" class="bc-item bc-child"></span>
+        </div>
+        <div id="history-list"></div>
+      </div>
+
+      <!-- Main viewer -->
+      <div id="render-pane">
+
+        <!-- Viewer tab -->
+        <div id="tab-viewer" class="tab-content active">
+          <div id="render-content">
+            <div class="empty-state">
+              PMC ID를 터미널에서 Claude Code에게 전달하세요.<br>
+              <span class="hint">예: PMC9876543 논문을 wiki에 등록해줘</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Links tab -->
+        <div id="tab-graph" class="tab-content">
+          <div id="graph-content">
+            <div class="empty-state">Cross-reference 정보가 없습니다.</div>
+          </div>
+        </div>
+
+        <!-- Lint tab -->
+        <div id="tab-lint" class="tab-content">
+          <div id="lint-content">
+            <div class="empty-state">Contradiction 정보가 없습니다.</div>
+          </div>
+        </div>
+
+        <!-- Log tab -->
+        <div id="tab-log" class="tab-content">
+          <div id="log-content">
+            <div class="empty-state">Knowledge log가 없습니다.</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <div id="divider"></div>
+
+    <!-- RIGHT PANEL -->
+    <section id="right-panel">
+      <div id="terminal-header">
+        <span>Claude Code Terminal</span>
+        <span id="terminal-status" class="term-badge disconnected">●</span>
+      </div>
+      <div id="terminal-container"></div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/lib/xterm.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@xterm/addon-fit@0.10.0/lib/addon-fit.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

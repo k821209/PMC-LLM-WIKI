@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "pmc-renderer": {
+      "command": "python3",
+      "args": ["/home/k821209/works/harness-PMC/mcp_server.py"]
+    }
+  }
+}
